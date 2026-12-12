@@ -1,0 +1,25 @@
+name: Portfolio quality
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright @axe-core/playwright html-validate lighthouse
+      - run: npx playwright install --with-deps chromium
+      - run: npx html-validate --config .github/html.json index.html
+      - run: |
+          python3 -m http.server 8080 &
+          curl --retry 5 --retry-connrefused -fsS http://localhost:8080/ >/dev/null
+          node .github/check.mjs
+          npx lighthouse http://localhost:8080 --quiet --chrome-flags="--headless --no-sandbox" --output=json --output-path=./lighthouse.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse
+          path: lighthouse.json

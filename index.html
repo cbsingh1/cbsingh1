@@ -1,667 +1,138 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chandra Bhan Singh — Software Engineer</title>
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --bg:      #0d1117;
-      --surface: #161b22;
-      --border:  #30363d;
-      --text:    #e6edf3;
-      --muted:   #8b949e;
-      --accent:  #58a6ff;
-      --green:   #3fb950;
-      --purple:  #bc8cff;
-      --orange:  #FF9900;
-    }
-
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: var(--bg); }
-    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 48px 16px 80px;
-      overflow-x: hidden;
-    }
-
-    #stars { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
-
-    .glow-blob {
-      position: fixed; border-radius: 50%;
-      filter: blur(120px); opacity: 0.1;
-      pointer-events: none; z-index: 0;
-      animation: blobFloat 12s ease-in-out infinite alternate;
-    }
-    .glow-blob.b1 { width: 500px; height: 500px; background: #1f6feb; top: -150px; left: -150px; }
-    .glow-blob.b2 { width: 400px; height: 400px; background: #3fb950; bottom: 10%; right: -100px; animation-delay: 4s; }
-    .glow-blob.b3 { width: 300px; height: 300px; background: #bc8cff; top: 45%; left: 25%; animation-delay: 8s; }
-    @keyframes blobFloat {
-      from { transform: translate(0,0) scale(1); }
-      to   { transform: translate(30px,20px) scale(1.08); }
-    }
-
-    .content { position: relative; z-index: 1; width: 100%; max-width: 820px; }
-
-    /* ── Cards ── */
-    .card {
-      background: rgba(22,27,34,0.8);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 40px 44px;
-      width: 100%;
-      margin-bottom: 24px;
-      position: relative;
-      overflow: hidden;
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.55s ease, transform 0.55s ease, box-shadow 0.3s, border-color 0.3s;
-    }
-    .card.visible { opacity: 1; transform: translateY(0); }
-    .card:hover {
-      box-shadow: 0 0 0 1px rgba(88,166,255,0.18), 0 24px 64px rgba(0,0,0,0.55);
-      border-color: rgba(88,166,255,0.28);
-    }
-    .card::before {
-      content: "";
-      position: absolute; top: 0; left: 0; right: 0; height: 2px;
-      background: linear-gradient(90deg,#1f6feb,#58a6ff,#3fb950,#bc8cff,#FF9900,#1f6feb);
-      background-size: 300% 100%;
-      animation: shimmer 4s linear infinite;
-      opacity: 0; transition: opacity 0.3s;
-    }
-    .card:hover::before { opacity: 1; }
-    @keyframes shimmer { to { background-position: 300% 50%; } }
-
-    /* ── Hero ── */
-    .hero { text-align: center; }
-
-    .avatar-wrap { position: relative; width: 114px; height: 114px; margin: 0 auto 24px; }
-    .avatar-ring {
-      position: absolute; inset: -6px; border-radius: 50%;
-      background: conic-gradient(#58a6ff,#3fb950,#bc8cff,#FF9900,#58a6ff);
-      animation: spinRing 4s linear infinite;
-    }
-    @keyframes spinRing { to { transform: rotate(360deg); } }
-    .avatar-ring::after {
-      content: ""; position: absolute; inset: 3px;
-      border-radius: 50%; background: var(--bg);
-    }
-    .avatar {
-      position: relative; z-index: 1;
-      width: 114px; height: 114px; border-radius: 50%;
-      background: linear-gradient(135deg,#1f6feb,#388bfd);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 50px;
-      animation: avatarPulse 3s ease-in-out infinite;
-      overflow: hidden;
-    }
-    .avatar img {
-      width: 100%; height: 100%; object-fit: cover; border-radius: 50%;
-    }
-    @keyframes avatarPulse {
-      0%,100% { box-shadow: 0 0 0 0 rgba(88,166,255,0.4); }
-      50%      { box-shadow: 0 0 0 16px rgba(88,166,255,0); }
-    }
-
-    .hero h1 {
-      font-size: 2.5rem; font-weight: 800; margin-bottom: 4px;
-      background: linear-gradient(135deg,#e6edf3 30%,#58a6ff 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-    }
-    .hero .location {
-      font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; letter-spacing: 0.03em;
-    }
-    .typing-wrap {
-      display: inline-block; font-size: 1rem;
-      margin-bottom: 28px; min-height: 1.5em;
-    }
-    .typing-text { color: var(--accent); font-weight: 500; }
-    .cursor {
-      display: inline-block; width: 2px; height: 1em;
-      background: var(--accent); margin-left: 2px; vertical-align: middle;
-      animation: blink 0.85s step-end infinite;
-    }
-    @keyframes blink { 0%,100% { opacity:1; } 50% { opacity:0; } }
-
-    .badges { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-    .badge-link {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 9px 20px; border-radius: 8px;
-      text-decoration: none; font-size: 0.85rem; font-weight: 600;
-      transition: transform 0.2s, filter 0.2s;
-      position: relative; overflow: hidden;
-    }
-    .badge-link::after {
-      content: ""; position: absolute; inset: 0;
-      background: rgba(255,255,255,0.08); opacity: 0; transition: opacity 0.2s;
-    }
-    .badge-link:hover { transform: translateY(-2px); filter: brightness(1.15); }
-    .badge-link:hover::after { opacity: 1; }
-    .badge-linkedin { background: #0A66C2; color: #fff; box-shadow: 0 4px 20px rgba(10,102,194,0.3); }
-    .badge-github   { background: #24292f; color: #fff; border: 1px solid var(--border); box-shadow: 0 4px 20px rgba(0,0,0,0.35); }
-    .badge-email    { background: #1e1e1e; color: #e6edf3; border: 1px solid var(--border); }
-    .badge-link svg { width: 17px; height: 17px; fill: currentColor; flex-shrink: 0; }
-
-    /* ── Section title ── */
-    .section-title {
-      font-size: 1.05rem; font-weight: 700;
-      margin-bottom: 22px; padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-      display: flex; align-items: center; gap: 8px;
-    }
-
-    /* ── About ── */
-    .about-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-    .about-list li {
-      display: flex; align-items: flex-start; gap: 10px;
-      color: var(--muted); line-height: 1.6; font-size: 0.95rem;
-      padding: 10px 14px; border-radius: 8px; border: 1px solid transparent;
-      transition: background 0.2s, border-color 0.2s, transform 0.2s;
-    }
-    .about-list li:hover {
-      background: rgba(88,166,255,0.05);
-      border-color: rgba(88,166,255,0.15);
-      transform: translateX(5px);
-    }
-    .about-list li::before { content: "▸"; color: var(--accent); flex-shrink: 0; margin-top: 2px; }
-    .about-list li strong { color: var(--text); }
-
-    /* ── Tech Stack ── */
-    .stack-group { margin-bottom: 22px; }
-    .stack-group:last-child { margin-bottom: 0; }
-    .stack-group-label {
-      font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 0.1em; color: var(--muted); margin-bottom: 10px;
-    }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-    .chip {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 5px 13px; border-radius: 20px;
-      font-size: 0.78rem; font-weight: 600; border: 1px solid transparent;
-      cursor: default;
-      transition: transform 0.2s, filter 0.2s;
-      animation: chipIn 0.4s ease both;
-    }
-    .chip:hover { transform: translateY(-3px) scale(1.06); filter: brightness(1.25); }
-    @keyframes chipIn {
-      from { opacity:0; transform: scale(0.85) translateY(6px); }
-      to   { opacity:1; transform: scale(1) translateY(0); }
-    }
-    .chips .chip:nth-child(1){animation-delay:.04s} .chips .chip:nth-child(2){animation-delay:.08s}
-    .chips .chip:nth-child(3){animation-delay:.12s} .chips .chip:nth-child(4){animation-delay:.16s}
-    .chips .chip:nth-child(5){animation-delay:.20s} .chips .chip:nth-child(6){animation-delay:.24s}
-
-    .java      {background:#2a1a00;color:#ED8B00;border-color:#ED8B0050;box-shadow:0 2px 10px #ED8B0018;}
-    .kotlin    {background:#1a1030;color:#c090ff;border-color:#7F52FF50;box-shadow:0 2px 10px #7F52FF18;}
-    .golang    {background:#002020;color:#00ADD8;border-color:#00ADD850;box-shadow:0 2px 10px #00ADD818;}
-    .javascript{background:#2a2500;color:#F7DF1E;border-color:#F7DF1E50;box-shadow:0 2px 10px #F7DF1E18;}
-    .typescript{background:#0d1f3c;color:#82b4ff;border-color:#3178C650;box-shadow:0 2px 10px #3178C618;}
-    .graphql   {background:#2a0d1e;color:#E10098;border-color:#E1009850;box-shadow:0 2px 10px #E1009818;}
-    .spring    {background:#0f2a14;color:#6DB33F;border-color:#6DB33F50;box-shadow:0 2px 10px #6DB33F18;}
-    .webflux   {background:#0a2010;color:#5aab50;border-color:#3fb95050;box-shadow:0 2px 10px #3fb95018;}
-    .kafka     {background:#100f0f;color:#c8c8c8;border-color:#55555550;box-shadow:0 2px 10px #55555518;}
-    .redis     {background:#2a0a0a;color:#FF4444;border-color:#DC382D50;box-shadow:0 2px 10px #DC382D18;}
-    .elastic   {background:#001a26;color:#00BFB3;border-color:#00BFB350;box-shadow:0 2px 10px #00BFB318;}
-    .react     {background:#0d2530;color:#61DAFB;border-color:#61DAFB50;box-shadow:0 2px 10px #61DAFB18;}
-    .nextjs    {background:#111;color:#e0e0e0;border-color:#33333350;box-shadow:0 2px 10px #33333318;}
-    .redux     {background:#1a1030;color:#a57eff;border-color:#764ABC50;box-shadow:0 2px 10px #764ABC18;}
-    .tailwind  {background:#011a26;color:#38BDF8;border-color:#06B6D450;box-shadow:0 2px 10px #06B6D418;}
-    .aws       {background:#1a1400;color:#FF9900;border-color:#FF990050;box-shadow:0 2px 10px #FF990018;}
-    .azure     {background:#0a1a2e;color:#60a0e0;border-color:#0078D450;box-shadow:0 2px 10px #0078D418;}
-    .k8s       {background:#0a1a3e;color:#6b90f0;border-color:#326CE550;box-shadow:0 2px 10px #326CE518;}
-    .docker    {background:#0a1e2e;color:#2496ED;border-color:#2496ED50;box-shadow:0 2px 10px #2496ED18;}
-    .jenkins   {background:#1a0f00;color:#e09050;border-color:#D2493950;box-shadow:0 2px 10px #D2493918;}
-    .postgres  {background:#0a1e2e;color:#4169E1;border-color:#4169E150;box-shadow:0 2px 10px #4169E118;}
-    .mysql     {background:#0a1e2e;color:#4479A1;border-color:#4479A150;box-shadow:0 2px 10px #4479A118;}
-    .git       {background:#2a0d00;color:#F05032;border-color:#F0503250;box-shadow:0 2px 10px #F0503218;}
-
-    /* ── Experience Timeline ── */
-    .timeline { display: flex; flex-direction: column; gap: 0; }
-    .timeline-item {
-      display: flex; gap: 20px;
-      padding-bottom: 32px; position: relative;
-    }
-    .timeline-item:last-child { padding-bottom: 0; }
-    .timeline-left { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; }
-    .timeline-dot {
-      width: 14px; height: 14px; border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 0 4px rgba(88,166,255,0.15);
-      flex-shrink: 0; margin-top: 4px;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .timeline-item:hover .timeline-dot {
-      transform: scale(1.3);
-      box-shadow: 0 0 0 6px rgba(88,166,255,0.25);
-    }
-    .timeline-line {
-      width: 2px; flex: 1; margin-top: 6px;
-      background: linear-gradient(to bottom, var(--border), transparent);
-      min-height: 20px;
-    }
-    .timeline-item:last-child .timeline-line { display: none; }
-    .timeline-body {
-      flex: 1; padding: 14px 18px; border-radius: 10px;
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,0.02);
-      transition: background 0.2s, border-color 0.2s, transform 0.2s;
-    }
-    .timeline-item:hover .timeline-body {
-      background: rgba(88,166,255,0.04);
-      border-color: rgba(88,166,255,0.2);
-      transform: translateX(4px);
-    }
-    .timeline-header {
-      display: flex; justify-content: space-between;
-      align-items: flex-start; gap: 12px; margin-bottom: 6px; flex-wrap: wrap;
-    }
-    .timeline-company { font-weight: 700; font-size: 0.95rem; color: var(--text); }
-    .timeline-period {
-      font-size: 0.75rem; color: var(--muted);
-      background: rgba(255,255,255,0.05); border: 1px solid var(--border);
-      padding: 2px 8px; border-radius: 12px; white-space: nowrap;
-    }
-    .timeline-role { font-size: 0.82rem; color: var(--accent); margin-bottom: 10px; font-weight: 500; }
-    .timeline-points { list-style: none; display: flex; flex-direction: column; gap: 6px; }
-    .timeline-points li {
-      font-size: 0.83rem; color: var(--muted); line-height: 1.55;
-      padding-left: 14px; position: relative;
-    }
-    .timeline-points li::before {
-      content: "·"; position: absolute; left: 0;
-      color: var(--accent); font-size: 1.2rem; line-height: 1.2;
-    }
-    .timeline-points li strong { color: var(--text); }
-
-    /* ── Certifications ── */
-    .cert-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-      gap: 12px;
-    }
-    .cert-card {
-      display: flex; align-items: center; gap: 12px;
-      padding: 14px 16px; border-radius: 10px;
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,0.02);
-      transition: transform 0.2s, border-color 0.2s, background 0.2s;
-    }
-    .cert-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(255,153,0,0.35);
-      background: rgba(255,153,0,0.05);
-    }
-    .cert-icon { font-size: 1.5rem; flex-shrink: 0; }
-    .cert-name { font-size: 0.78rem; color: var(--text); font-weight: 600; line-height: 1.35; }
-    .cert-issuer { font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
-
-    /* ── Projects ── */
-    .project-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 14px;
-    }
-    .project-card {
-      padding: 18px 20px; border-radius: 12px;
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,0.02);
-      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
-      display: flex; flex-direction: column; gap: 8px;
-      text-decoration: none; color: inherit; cursor: pointer;
-    }
-    .project-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(88,166,255,0.25);
-      box-shadow: 0 12px 40px rgba(0,0,0,0.4);
-    }
-    .project-icon { font-size: 1.6rem; }
-    .project-name { font-weight: 700; font-size: 0.9rem; color: var(--text); }
-    .project-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
-    .project-tag {
-      display: inline-flex; align-items: center;
-      font-size: 0.7rem; font-weight: 600;
-      padding: 2px 8px; border-radius: 10px;
-      background: rgba(88,166,255,0.1); color: var(--accent);
-      border: 1px solid rgba(88,166,255,0.2); width: fit-content;
-    }
-
-    footer {
-      position: relative; z-index: 1;
-      color: var(--muted); font-size: 0.78rem;
-      text-align: center; margin-top: 8px;
-    }
-
-    @media (max-width: 580px) {
-      .card { padding: 28px 20px; }
-      .hero h1 { font-size: 1.9rem; }
-      .cert-grid { grid-template-columns: 1fr 1fr; }
-      .project-grid { grid-template-columns: 1fr; }
-      .timeline-header { flex-direction: column; gap: 4px; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chandra Bhan Singh | Java &amp; Spring Boot Engineer</title>
+<meta name="description" content="Senior full-stack software engineer in Kuala Lumpur building Java microservices, Spring Boot libraries and React applications.">
+<link rel="canonical" href="https://cbsingh1.github.io/cbsingh1/">
+<link rel="icon" href="./assets/favicon.svg">
+<link rel="stylesheet" href="./assets/css/styles.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chandra Bhan Singh | Full-Stack Engineer">
+<meta property="og:description" content="Senior full-stack software engineer in Kuala Lumpur building Java microservices, Spring Boot libraries and React applications.">
+<meta property="og:url" content="https://cbsingh1.github.io/cbsingh1/">
+<meta property="og:image" content="https://cbsingh1.github.io/cbsingh1/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Chandra Bhan Singh","url":"https://cbsingh1.github.io/cbsingh1/","jobTitle":"Software Engineer","sameAs":["https://github.com/cbsingh1","https://www.linkedin.com/in/cbhansingh1/"]}</script>
 </head>
-<body>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<nav aria-label="Portfolio">
+<a href="#top" class="brand">CBS</a>
+<a href="#experience">Experience</a>
+<a href="#projects">Projects</a>
+<a href="#notes">Notes</a>
+<a href="#contact">Contact</a>
+</nav>
+<main id="main">
+<header>
+<img src="https://github.com/cbsingh1.png" width="128" height="128" alt="">
+<p class="label">Kuala Lumpur, Malaysia</p>
+<h1>Chandra Bhan Singh</h1>
+<p class="role">Senior Full-Stack Software Engineer</p>
+<p>I build Java microservices, shared Spring Boot libraries and React applications. Over 10 years in enterprise software and telecom, I’ve worked on everything from billing events to the APIs teams use across products.</p>
+<div class="links"><a class="button" href="./assets/resume.pdf" download>Download résumé ↓</a><a href="https://www.linkedin.com/in/cbhansingh1/">LinkedIn ↗</a><a href="https://github.com/cbsingh1">GitHub ↗</a></div>
+</header>
+<section id="experience">
+<h2>Experience</h2>
+<article>
+<p class="label">Jan 2024 – Present · Kuala Lumpur</p>
+<h3>Dassault Systèmes</h3>
+<strong>Software Engineer</strong>
+<ul>
+<li>Lead the design of shared Java libraries for authentication, storage and multi-tenant applications.</li>
+<li>Designed change data capture pipelines with Spring WebFlux and Reactor to synchronize data asynchronously.</li>
+<li>Built a Spring Boot library to standardize 100+ REST service responses and error handling.</li>
+<li>Used Gatling, JMH and Java Flight Recorder to investigate performance and optimized asynchronous tests to shorten CI runs.</li>
+<li>Developed access-control interfaces with React and TypeScript.</li>
+</ul>
+</article>
+<article>
+<p class="label">Feb 2020 – Dec 2023 · Kuala Lumpur</p>
+<h3>Amdocs</h3>
+<strong>Software Engineer</strong>
+<p>Developed Spring Boot microservices for telecom billing, processed billing events with Kafka and secured APIs with Spring Security, OAuth 2.0, Keycloak and JWT. Integrated centralized logging with ELK and EFK.</p>
+</article>
+<article>
+<p class="label">Dec 2014 – Jan 2020 · Pune, India</p>
+<h3>Amdocs</h3>
+<strong>Software Developer</strong>
+<p>Built Java REST integrations and JMS messaging pipelines. Developed SQL reports and migrated telecom data between systems.</p>
+</article>
+</section>
+<section id="projects">
+<h2>Selected projects</h2>
+<div class="grid">
+<article>
+<p class="label">Spring Data JPA · SQL</p>
+<h3>Database concurrency</h3>
+<p>I compared pessimistic locks across PostgreSQL, MariaDB, MySQL and H2. The results show how timeout settings affect generated SQL and conflicting transactions.</p>
+<a href="https://github.com/cbsingh1/test-locking-with-spring-jpa" aria-label="Source code for Database concurrency">Source code ↗</a>
 
-<canvas id="stars"></canvas>
-<div class="glow-blob b1"></div>
-<div class="glow-blob b2"></div>
-<div class="glow-blob b3"></div>
+</article>
+<article>
+<p class="label">Java 23 · Spring Boot</p>
+<h3>GraphQL with Netflix DGS</h3>
+<p>I explored schema-driven code generation and Spring GraphQL integration using Netflix DGS and Gradle.</p>
+<a href="https://github.com/cbsingh1/graphql-dgs-demo" aria-label="Source code for GraphQL with Netflix DGS">Source code ↗</a>
 
-<div class="content">
-
-  <!-- Hero -->
-  <div class="card hero">
-    <div class="avatar-wrap">
-      <div class="avatar-ring"></div>
-      <div class="avatar"><img src="https://github.com/cbsingh1.png" alt="Chandra" /></div>
-    </div>
-    <h1>Chandra Bhan Singh</h1>
-    <p class="location">📍 Kuala Lumpur, Malaysia</p>
-    <p class="typing-wrap">
-      <span class="typing-text" id="typed"></span><span class="cursor"></span>
-    </p>
-    <div class="badges">
-      <a class="badge-link badge-linkedin" href="https://www.linkedin.com/in/cbhansingh1/" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-        LinkedIn
-      </a>
-      <a class="badge-link badge-github" href="https://github.com/cbsingh1" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-        GitHub
-      </a>
-    </div>
-  </div>
-
-  <!-- About -->
-  <div class="card">
-    <h2 class="section-title">💡 About Me</h2>
-    <ul class="about-list">
-      <li>Full-Stack <strong>Technical Lead</strong> with 10+ years building scalable, cloud-native systems</li>
-      <li>Specialist in <strong>Java, Spring Boot, Microservices</strong> and event-driven architecture</li>
-      <li>AWS certified across <strong>5 levels</strong>, with hands-on Kubernetes &amp; Docker in production</li>
-      <li>Open source contributor to the <strong>Spring Framework</strong></li>
-    </ul>
-  </div>
-
-  <!-- Tech Stack -->
-  <div class="card">
-    <h2 class="section-title">🛠 Tech Stack</h2>
-
-    <div class="stack-group">
-      <div class="stack-group-label">Languages</div>
-      <div class="chips">
-        <span class="chip java">☕ Java</span>
-        <span class="chip kotlin">🎯 Kotlin</span>
-        <span class="chip golang">🐹 Go</span>
-        <span class="chip typescript">TS TypeScript</span>
-        <span class="chip javascript">JS JavaScript</span>
-        <span class="chip graphql">◈ GraphQL</span>
-      </div>
-    </div>
-
-    <div class="stack-group">
-      <div class="stack-group-label">Backend &amp; Frameworks</div>
-      <div class="chips">
-        <span class="chip spring">🍃 Spring Boot</span>
-        <span class="chip webflux">⚡ WebFlux / Reactor</span>
-        <span class="chip kafka">📨 Kafka</span>
-        <span class="chip redis">🔴 Redis</span>
-        <span class="chip elastic">🔍 ElasticSearch</span>
-      </div>
-    </div>
-
-    <div class="stack-group">
-      <div class="stack-group-label">Frontend</div>
-      <div class="chips">
-        <span class="chip react">⚛ React</span>
-        <span class="chip nextjs">▲ Next.js</span>
-        <span class="chip redux">🔷 Redux Toolkit</span>
-        <span class="chip tailwind">🎨 Tailwind</span>
-      </div>
-    </div>
-
-    <div class="stack-group">
-      <div class="stack-group-label">Cloud &amp; DevOps</div>
-      <div class="chips">
-        <span class="chip aws">☁ AWS</span>
-        <span class="chip azure">☁ Azure</span>
-        <span class="chip k8s">⎈ Kubernetes</span>
-        <span class="chip docker">🐳 Docker</span>
-        <span class="chip jenkins">🔧 Jenkins</span>
-      </div>
-    </div>
-
-    <div class="stack-group">
-      <div class="stack-group-label">Data</div>
-      <div class="chips">
-        <span class="chip postgres">🐘 PostgreSQL</span>
-        <span class="chip mysql">🐬 MySQL</span>
-        <span class="chip redis">🔴 DynamoDB / Cassandra</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Experience -->
-  <div class="card">
-    <h2 class="section-title">💼 Experience</h2>
-    <div class="timeline">
-
-      <div class="timeline-item">
-        <div class="timeline-left">
-          <div class="timeline-dot"></div>
-          <div class="timeline-line"></div>
-        </div>
-        <div class="timeline-body">
-          <div class="timeline-header">
-            <span class="timeline-company">🏢 Dassault Systèmes — Kuala Lumpur</span>
-            <span class="timeline-period">Jan 2024 – Present</span>
-          </div>
-          <div class="timeline-role">Software Engineer</div>
-          <ul class="timeline-points">
-            <li>Leading design of scalable backend libraries defining standards for <strong>auth, storage &amp; platform capabilities</strong></li>
-            <li>Architected async <strong>CDC pipelines</strong> with Spring WebFlux &amp; Reactor for near real-time data sync</li>
-            <li>Built a Spring Boot library to unify <strong>100+ REST service responses</strong> across the org</li>
-            <li>Performance tuning with <strong>Gatling, JMH &amp; JFR</strong>; reduced CI/CD pipeline time with async test optimizations</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-left">
-          <div class="timeline-dot" style="background:var(--green)"></div>
-          <div class="timeline-line"></div>
-        </div>
-        <div class="timeline-body">
-          <div class="timeline-header">
-            <span class="timeline-company">📡 Amdocs — Kuala Lumpur</span>
-            <span class="timeline-period">Feb 2020 – Dec 2023</span>
-          </div>
-          <div class="timeline-role">Software Engineer</div>
-          <ul class="timeline-points">
-            <li>Built Spring Boot microservices for telecom <strong>Billing Support Systems</strong> — high-volume transaction processing</li>
-            <li>Event-driven real-time billing using <strong>Kafka</strong>; secured APIs with Spring Security OAuth2 / KeyCloak / JWT</li>
-            <li>Integrated <strong>ELK/EFK</strong> stacks for centralized distributed logging and analysis</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-left">
-          <div class="timeline-dot" style="background:var(--purple)"></div>
-          <div class="timeline-line"></div>
-        </div>
-        <div class="timeline-body">
-          <div class="timeline-header">
-            <span class="timeline-company">🖥 Amdocs — Pune, India</span>
-            <span class="timeline-period">Dec 2014 – Jan 2020</span>
-          </div>
-          <div class="timeline-role">Software Developer</div>
-          <ul class="timeline-points">
-            <li>Designed and implemented <strong>RESTful services</strong> for internal and external systems integration</li>
-            <li>SQL-based data processing, report generation, and <strong>telecom system data migrations</strong></li>
-            <li>Developed <strong>automated messaging</strong> pipelines using JMS</li>
-          </ul>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- Certifications -->
-  <div class="card">
-    <h2 class="section-title">🏅 Certifications</h2>
-    <div class="cert-grid">
-      <div class="cert-card">
-        <div class="cert-icon">☁️</div>
-        <div>
-          <div class="cert-name">DevOps Engineer Professional</div>
-          <div class="cert-issuer">Amazon Web Services</div>
-        </div>
-      </div>
-      <div class="cert-card">
-        <div class="cert-icon">☁️</div>
-        <div>
-          <div class="cert-name">Developer Associate</div>
-          <div class="cert-issuer">Amazon Web Services</div>
-        </div>
-      </div>
-      <div class="cert-card">
-        <div class="cert-icon">☁️</div>
-        <div>
-          <div class="cert-name">Solutions Architect Associate</div>
-          <div class="cert-issuer">Amazon Web Services</div>
-        </div>
-      </div>
-      <div class="cert-card">
-        <div class="cert-icon">☁️</div>
-        <div>
-          <div class="cert-name">SysOps Admin Associate</div>
-          <div class="cert-issuer">Amazon Web Services</div>
-        </div>
-      </div>
-      <div class="cert-card">
-        <div class="cert-icon">☁️</div>
-        <div>
-          <div class="cert-name">Cloud Practitioner</div>
-          <div class="cert-issuer">Amazon Web Services</div>
-        </div>
-      </div>
-      <div class="cert-card" style="border-color:rgba(0,120,212,0.25);">
-        <div class="cert-icon">🔷</div>
-        <div>
-          <div class="cert-name">Azure Fundamentals</div>
-          <div class="cert-issuer">Microsoft</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Projects -->
-  <div class="card">
-    <h2 class="section-title">🚀 Projects</h2>
-    <div class="project-grid">
-      <a class="project-card" href="https://github.com/cbsingh1/spring-framework" target="_blank" rel="noopener">
-        <div class="project-icon">🌱</div>
-        <div class="project-name">Spring Framework</div>
-        <div class="project-desc">Open source contribution to the official Spring Framework project.</div>
-        <span class="project-tag">Open Source</span>
-      </a>
-      <a class="project-card" href="https://cbsingh1.github.io/my-movie-catalog/" target="_blank" rel="noopener">
-        <div class="project-icon">🎬</div>
-        <div class="project-name">My Movie Catalog</div>
-        <div class="project-desc">Full-stack React app for browsing and managing a personal movie catalog.</div>
-        <span class="project-tag">React · Full-Stack</span>
-      </a>
-      <a class="project-card" href="https://cbsingh1.github.io/travel-checklist-app/" target="_blank" rel="noopener">
-        <div class="project-icon">✈️</div>
-        <div class="project-name">Travel Checklist</div>
-        <div class="project-desc">React web app for travel planning, deployed via GitHub Pages.</div>
-        <span class="project-tag">React · GitHub Pages</span>
-      </a>
-    </div>
-  </div>
-
+</article>
+<article>
+<p class="label">React · OMDb</p>
+<h3>My Movie Catalog</h3>
+<p>Search for films, rate them and keep a watch history in browser storage. Custom hooks handle API requests and persistence.</p>
+<a href="https://github.com/cbsingh1/my-movie-catalog" aria-label="Source code for My Movie Catalog">Source code ↗</a>
+<a href="https://cbsingh1.github.io/my-movie-catalog/" aria-label="Live demo of My Movie Catalog">Live demo ↗</a>
+</article>
+<article>
+<p class="label">React · GitHub Pages</p>
+<h3>Travel Checklist</h3>
+<p>A packing list for tracking quantities and marking items as packed before a trip.</p>
+<a href="https://github.com/cbsingh1/travel-checklist-app" aria-label="Source code for Travel Checklist">Source code ↗</a>
+<a href="https://cbsingh1.github.io/travel-checklist-app/" aria-label="Live demo of Travel Checklist">Live demo ↗</a>
+</article>
 </div>
-
-<footer>Chandra Bhan Singh &nbsp;·&nbsp; Kuala Lumpur &nbsp;·&nbsp; &copy; 2026</footer>
-
-<script>
-  /* ── Starfield ── */
-  const canvas = document.getElementById('stars');
-  const ctx = canvas.getContext('2d');
-  let stars = [];
-  function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
-  function initStars(n) {
-    stars = [];
-    for (let i = 0; i < n; i++) stars.push({
-      x: Math.random() * canvas.width, y: Math.random() * canvas.height,
-      r: Math.random() * 1.2 + 0.2, a: Math.random(),
-      da: (Math.random() * 0.004 + 0.001) * (Math.random() < 0.5 ? 1 : -1),
-      vx: (Math.random() - 0.5) * 0.07, vy: (Math.random() - 0.5) * 0.07,
-    });
-  }
-  function drawStars() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    for (const s of stars) {
-      s.a = Math.max(0.05, Math.min(1, s.a + s.da));
-      if (s.a <= 0.05 || s.a >= 1) s.da *= -1;
-      s.x = (s.x + s.vx + canvas.width)  % canvas.width;
-      s.y = (s.y + s.vy + canvas.height) % canvas.height;
-      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(200,220,255,${s.a})`; ctx.fill();
-    }
-    requestAnimationFrame(drawStars);
-  }
-  resize(); initStars(220); drawStars();
-  window.addEventListener('resize', () => { resize(); initStars(220); });
-
-  /* ── Scroll reveal ── */
-  const io = new IntersectionObserver(entries =>
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
-    { threshold: 0.08 }
-  );
-  document.querySelectorAll('.card').forEach((c, i) => {
-    c.style.transitionDelay = `${i * 0.08}s`;
-    io.observe(c);
-  });
-
-  /* ── Typing ── */
-  const phrases = [
-    'Technical Lead · 10+ Years',
-    'Java · Kotlin · Spring Boot',
-    'React · TypeScript · GraphQL',
-    'AWS Certified (5 levels)',
-    'Microservices · Kubernetes · Docker',
-    'Event-Driven Architecture',
-  ];
-  let pi = 0, ci = 0, del = false;
-  const el = document.getElementById('typed');
-  function type() {
-    const p = phrases[pi];
-    if (!del) {
-      el.textContent = p.slice(0, ++ci);
-      if (ci === p.length) { del = true; return setTimeout(type, 2200); }
-      setTimeout(type, 60);
-    } else {
-      el.textContent = p.slice(0, --ci);
-      if (ci === 0) { del = false; pi = (pi + 1) % phrases.length; return setTimeout(type, 350); }
-      setTimeout(type, 32);
-    }
-  }
-  setTimeout(type, 700);
-</script>
+<p>More Java projects on GitHub · <a href="https://github.com/cbsingh1/ecommerce-microservices">E-commerce microservices</a> · <a href="https://github.com/cbsingh1/BankMicroservices">Bank microservices</a></p>
+</section>
+<section id="open-source">
+<h2>Spring Framework contributions</h2>
+<p>Documentation changes I submitted to Spring Framework</p>
+<ul>
+<li><a href="https://github.com/spring-projects/spring-framework/pull/37823">#37823 · Clarify the default ProblemDetail.instance value</a> and how to set it through an ErrorResponse.Interceptor.</li>
+<li><a href="https://github.com/spring-projects/spring-framework/pull/35786">#35786 · Correct formatting for the Mono type</a> in the reference documentation.</li>
+</ul>
+</section>
+<section id="skills">
+<h2>Technical expertise</h2>
+<p><strong>Backend</strong><br>Java, Kotlin, Go, Node.js, Spring Boot, WebFlux, Reactor, GraphQL, Kafka, JMS</p>
+<p><strong>Frontend</strong><br>React, TypeScript, JavaScript, Next.js, Redux Toolkit, Tailwind CSS</p>
+<p><strong>Data</strong><br>Hibernate, PostgreSQL, MySQL, MariaDB, Redis, Elasticsearch, DynamoDB, Cassandra</p>
+<p><strong>Cloud and delivery</strong><br>AWS, Azure, Kubernetes, Docker, Jenkins</p>
+</section>
+<section id="certifications">
+<h2>Certifications earned</h2>
+<ul class="grid"><li>AWS DevOps Engineer – Professional</li>
+<li>AWS Developer – Associate</li>
+<li>AWS Solutions Architect – Associate</li>
+<li>AWS SysOps Administrator – Associate</li>
+<li>AWS Cloud Practitioner</li>
+<li>Microsoft Azure Fundamentals</li></ul>
+</section>
+<section id="notes">
+<h2>Engineering notes</h2>
+<details><summary>How do you test a pessimistic lock?</summary><p>Hold a row lock in transaction A. Start transaction B on a separate connection and signal when it attempts the same update. Record the generated SQL, wait time and exception before releasing A. Repeat with each database and timeout setting. A single test transaction can hide contention by reusing the same connection.</p></details>
+<details><summary>What happens if a change event gets lost?</summary><p>Write the pending event in the transaction that changes the business record. After commit, wake the publisher. If the process stops before delivery, a retry worker can pick up the record. Give each event a stable ID so consumers can recognize a replay after a lost acknowledgement.</p></details>
+<details><summary>How should a REST client handle errors?</summary><p>For a failed validation, return an RFC 9457 problem with a stable type URI and a list of field errors. Let the client branch on the type and use the detail for display. Keep stack traces in server logs and supply a correlation identifier for support.</p></details>
+<details><summary>Gatling or JMH?</summary><p>Use Gatling to measure request latency under concurrent traffic. If profiling points to JSON serialization, isolate that operation in JMH with representative payloads and warmup iterations. Recheck the endpoint under the original load to see whether the optimization matters to users.</p></details>
+<details><summary>Testing tenant isolation in Hibernate</summary><p>Create the same record ID in two tenant databases with different values. Alternate requests on a reused worker thread and check the returned value each time. Repeat after an exception to catch tenant context that survives a failed request.</p></details>
+<details><summary>Distributed sign-out with Hazelcast</summary><p>Map each sign-out ticket to its session using a bounded lifetime. Send login and logout to different nodes, then repeat logout to test idempotency. Check session validity on both nodes after a restart and define how the application handles an unavailable map.</p></details>
+</section>
+</main>
+<footer id="contact">
+<h2>Get in touch</h2>
+<p>For engineering roles and technical discussions, <a href="https://www.linkedin.com/in/cbhansingh1/">message me on LinkedIn</a>.</p>
+<a href="#top">Back to top ↑</a>
+</footer>
 </body>
 </html>

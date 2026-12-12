@@ -1,12 +1,19 @@
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:1f6feb,100:58a6ff&height=120&section=header&text=Chandra&fontSize=42&fontColor=ffffff&animation=fadeIn&fontAlignY=45&desc=Full-Stack%20Software%20Engineer%20%7C%20Technical%20Lead&descAlignY=68&descSize=15&descColor=a0c4ff"/>
+# Chandra Bhan Singh
 
-<div align="center">
+Senior full-stack software engineer in Kuala Lumpur, Malaysia. I build Java microservices and shared Spring Boot libraries at Dassault Systèmes. My work spans 10+ years in enterprise software and telecom, including Kafka billing workflows at Amdocs and React interfaces for access control.
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&size=17&duration=2500&pause=800&color=58A6FF&center=true&vCenter=true&width=520&lines=Java+%7C+Kotlin+%7C+Spring+Boot+%7C+GraphQL;React+%7C+TypeScript+%7C+Next.js;AWS+Certified+(5+certs)+%7C+Azure+Fundamentals;Microservices+%7C+Kubernetes+%7C+Docker;10%2B+Years+Building+Scalable+Systems)](https://git.io/typing-svg)
+[Portfolio](https://cbsingh1.github.io/cbsingh1/) · [Résumé](https://cbsingh1.github.io/cbsingh1/assets/resume.pdf) · [LinkedIn](https://www.linkedin.com/in/cbhansingh1/) · [Engineering notes](https://cbsingh1.github.io/cbsingh1/#notes)
 
-</div>
+## Selected projects
 
----
+- [Database concurrency](https://github.com/cbsingh1/test-locking-with-spring-jpa) — I compared pessimistic locks across PostgreSQL, MariaDB, MySQL and H2. The results show how timeout settings affect generated SQL and conflicting transactions.
+- [GraphQL with Netflix DGS](https://github.com/cbsingh1/graphql-dgs-demo) — I explored schema-driven code generation and Spring GraphQL integration using Netflix DGS and Gradle.
+- [My Movie Catalog](https://github.com/cbsingh1/my-movie-catalog) — Search for films, rate them and keep a watch history in browser storage. Custom hooks handle API requests and persistence.
+- [Travel Checklist](https://github.com/cbsingh1/travel-checklist-app) — A packing list for tracking quantities and marking items as packed before a trip.
+
+## Spring Framework
+
+I submitted documentation changes for [ProblemDetail.instance](https://github.com/spring-projects/spring-framework/pull/37823) and [Mono formatting](https://github.com/spring-projects/spring-framework/pull/35786).
 
 ## 🛠 Tech Stack
 
@@ -38,5 +45,3 @@
 ![AWS SysOps](https://img.shields.io/badge/AWS-SysOps_Admin_Associate-FF9900?style=flat-square&logo=amazon-aws&logoColor=white)
 ![AWS CCP](https://img.shields.io/badge/AWS-Cloud_Practitioner-FF9900?style=flat-square&logo=amazon-aws&logoColor=white)
 ![Azure](https://img.shields.io/badge/Microsoft-Azure_Fundamentals-0078D4?style=flat-square&logo=microsoft-azure&logoColor=white)
-
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:58a6ff,100:1f6feb&height=80&section=footer"/>
