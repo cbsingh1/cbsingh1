@@ -1,6 +1,6 @@
 # Chandra Bhan Singh
 
-Senior full-stack software engineer in Kuala Lumpur, Malaysia. I build microservices with Java, Spring Boot, Go (Golang) and Node.js, and full-stack applications with TypeScript, JavaScript and React. At Dassault Systèmes, I design shared Spring Boot libraries. My work spans 10+ years in enterprise software and telecom, including Kafka billing workflows at Amdocs and React interfaces for access control.
+Senior full-stack software engineer in Kuala Lumpur, Malaysia. I build distributed systems and microservices with Java, Spring Boot, Go (Golang) and Node.js. I use TypeScript, JavaScript and React for full-stack development. At Dassault Systèmes, I design shared Spring Boot libraries. My work spans 10+ years in enterprise software and telecom, including Kafka billing workflows at Amdocs and React interfaces for access control.
 
 [Portfolio](https://cbsingh1.github.io/cbsingh1/) · [Résumé](https://cbsingh1.github.io/cbsingh1/assets/resume.pdf) · [LinkedIn](https://www.linkedin.com/in/cbhansingh1/)
 
@@ -16,6 +16,10 @@ Senior full-stack software engineer in Kuala Lumpur, Malaysia. I build microserv
 I submitted documentation changes for [ProblemDetail.instance](https://github.com/spring-projects/spring-framework/pull/37823) and [Mono formatting](https://github.com/spring-projects/spring-framework/pull/35786).
 
 ## 🛠 Tech Stack
+
+**Distributed systems** · Kafka-based billing, change data capture with Spring WebFlux and Reactor, and distributed session management with Hazelcast.
+
+**AI-assisted development** · I use ChatGPT and Codex for code review and refactoring. I’m exploring OpenCode and the Model Context Protocol (MCP) for connecting AI assistants to developer tools.
 
 I’m proficient in Go (Golang), TypeScript, JavaScript and Node.js alongside Java, Kotlin, Spring Boot and React.
 
@@ -43,7 +47,7 @@ I’m proficient in Go (Golang), TypeScript, JavaScript and Node.js alongside Ja
 
 - [AWS DevOps Engineer – Professional](https://www.credly.com/badges/d316a123-b08c-435d-9547-b6eb0254dab7)
 - [AWS Developer – Associate](https://www.credly.com/badges/3ff95794-caf1-4b12-b8c2-7326a2eaa14a)
-- [AWS Solutions Architect – Associate](https://www.credly.com/badges/e6b83bf5-9d40-470c-8c25-bc2689c4a45d) (expired 21 Nov 2026)
+- [AWS Solutions Architect – Associate](https://www.credly.com/badges/e6b83bf5-9d40-470c-8c25-bc2689c4a45d)
 - [AWS SysOps Administrator – Associate](https://www.credly.com/badges/72bd5c52-90b4-4cec-8c17-2f0ed03c1789)
 - [AWS Cloud Practitioner](https://www.credly.com/badges/198e8a6c-ab77-46d5-bf18-c43c16439c0d)
 - [Microsoft Azure Fundamentals](https://www.credly.com/badges/1945bf4d-5dc7-472a-a4ba-7d326c69179f)
