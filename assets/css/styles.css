@@ -36,7 +36,7 @@ li { margin-bottom: 8px; }
 li::marker { color: var(--mint); }
 .grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,340px),1fr)); gap: 16px; list-style: none; padding: 0; }
 .grid article,.grid li { padding: 22px; border-radius: 14px; background: #111f2d; border: 1px solid var(--line); }
-.grid a { display: inline-block; padding: 10px 12px 10px 0; }
+.grid article a { display: inline-block; padding: 10px 12px 10px 0; }
 details { border-bottom: 1px solid var(--line); }
 summary { cursor: pointer; padding: 20px 0; font-weight: 600; }
 summary::marker { color: var(--mint); }
@@ -52,7 +52,7 @@ summary::marker { color: var(--mint); }
 @media print {
   :root { color-scheme: light; font-size: 10pt; }
   * { color: #172739 !important; background: white !important; }
-  nav,.skip,img,.links,#notes,#projects,#open-source,footer { display: none; }
+  nav,.skip,img,.links,#projects,#open-source,footer { display: none; }
   header,section { padding: 6pt 0; }
   h1 { font-size: 22pt; }
   h2 { font-size: 14pt; margin: 4pt 0; }

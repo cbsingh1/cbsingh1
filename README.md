@@ -1,8 +1,8 @@
 # Chandra Bhan Singh
 
-Senior full-stack software engineer in Kuala Lumpur, Malaysia. I build Java microservices and shared Spring Boot libraries at Dassault Systèmes. My work spans 10+ years in enterprise software and telecom, including Kafka billing workflows at Amdocs and React interfaces for access control.
+Senior full-stack software engineer in Kuala Lumpur, Malaysia. I build microservices with Java, Spring Boot, Go (Golang) and Node.js, and full-stack applications with TypeScript, JavaScript and React. At Dassault Systèmes, I design shared Spring Boot libraries. My work spans 10+ years in enterprise software and telecom, including Kafka billing workflows at Amdocs and React interfaces for access control.
 
-[Portfolio](https://cbsingh1.github.io/cbsingh1/) · [Résumé](https://cbsingh1.github.io/cbsingh1/assets/resume.pdf) · [LinkedIn](https://www.linkedin.com/in/cbhansingh1/) · [Engineering notes](https://cbsingh1.github.io/cbsingh1/#notes)
+[Portfolio](https://cbsingh1.github.io/cbsingh1/) · [Résumé](https://cbsingh1.github.io/cbsingh1/assets/resume.pdf) · [LinkedIn](https://www.linkedin.com/in/cbhansingh1/)
 
 ## Selected projects
 
@@ -16,6 +16,8 @@ Senior full-stack software engineer in Kuala Lumpur, Malaysia. I build Java micr
 I submitted documentation changes for [ProblemDetail.instance](https://github.com/spring-projects/spring-framework/pull/37823) and [Mono formatting](https://github.com/spring-projects/spring-framework/pull/35786).
 
 ## 🛠 Tech Stack
+
+I’m proficient in Go (Golang), TypeScript, JavaScript and Node.js alongside Java, Kotlin, Spring Boot and React.
 
 ![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logo=kotlin&logoColor=white)
@@ -37,11 +39,11 @@ I submitted documentation changes for [ProblemDetail.instance](https://github.co
 
 ---
 
-## 🏅 Certifications
+## Certifications earned
 
-![AWS DevOps Pro](https://img.shields.io/badge/AWS-DevOps_Engineer_Professional-FF9900?style=flat-square&logo=amazon-aws&logoColor=white)
-![AWS Developer](https://img.shields.io/badge/AWS-Developer_Associate-FF9900?style=flat-square&logo=amazon-aws&logoColor=white)
-![AWS Architect](https://img.shields.io/badge/AWS-Solutions_Architect_Associate-FF9900?style=flat-square&logo=amazon-aws&logoColor=white)
-![AWS SysOps](https://img.shields.io/badge/AWS-SysOps_Admin_Associate-FF9900?style=flat-square&logo=amazon-aws&logoColor=white)
-![AWS CCP](https://img.shields.io/badge/AWS-Cloud_Practitioner-FF9900?style=flat-square&logo=amazon-aws&logoColor=white)
-![Azure](https://img.shields.io/badge/Microsoft-Azure_Fundamentals-0078D4?style=flat-square&logo=microsoft-azure&logoColor=white)
+- [AWS DevOps Engineer – Professional](https://www.credly.com/badges/d316a123-b08c-435d-9547-b6eb0254dab7)
+- [AWS Developer – Associate](https://www.credly.com/badges/3ff95794-caf1-4b12-b8c2-7326a2eaa14a)
+- [AWS Solutions Architect – Associate](https://www.credly.com/badges/e6b83bf5-9d40-470c-8c25-bc2689c4a45d) (expired 21 Nov 2026)
+- [AWS SysOps Administrator – Associate](https://www.credly.com/badges/72bd5c52-90b4-4cec-8c17-2f0ed03c1789)
+- [AWS Cloud Practitioner](https://www.credly.com/badges/198e8a6c-ab77-46d5-bf18-c43c16439c0d)
+- [Microsoft Azure Fundamentals](https://www.credly.com/badges/1945bf4d-5dc7-472a-a4ba-7d326c69179f)

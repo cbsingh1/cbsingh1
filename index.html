@@ -22,7 +22,8 @@
 <a href="#top" class="brand">CBS</a>
 <a href="#experience">Experience</a>
 <a href="#projects">Projects</a>
-<a href="#notes">Notes</a>
+<a href="#skills">Skills</a>
+<a href="#certifications">Certifications</a>
 <a href="#contact">Contact</a>
 </nav>
 <main id="main">
@@ -31,7 +32,7 @@
 <p class="label">Kuala Lumpur, Malaysia</p>
 <h1>Chandra Bhan Singh</h1>
 <p class="role">Senior Full-Stack Software Engineer</p>
-<p>I build Java microservices, shared Spring Boot libraries and React applications. Over 10 years in enterprise software and telecom, I’ve worked on everything from billing events to the APIs teams use across products.</p>
+<p>I build microservices with Java, Spring Boot, Go (Golang) and Node.js, and full-stack applications with TypeScript, JavaScript and React. Over 10 years in enterprise software and telecom, I’ve worked on everything from billing events to the APIs teams use across products.</p>
 <div class="links"><a class="button" href="./assets/resume.pdf" download>Download résumé ↓</a><a href="https://www.linkedin.com/in/cbhansingh1/">LinkedIn ↗</a><a href="https://github.com/cbsingh1">GitHub ↗</a></div>
 </header>
 <section id="experience">
@@ -105,28 +106,20 @@
 </section>
 <section id="skills">
 <h2>Technical expertise</h2>
-<p><strong>Backend</strong><br>Java, Kotlin, Go, Node.js, Spring Boot, WebFlux, Reactor, GraphQL, Kafka, JMS</p>
+<p><strong>Backend</strong><br>Java, Kotlin, Go (Golang), Node.js, Spring Boot, WebFlux, Reactor, GraphQL, Kafka, JMS</p>
 <p><strong>Frontend</strong><br>React, TypeScript, JavaScript, Next.js, Redux Toolkit, Tailwind CSS</p>
 <p><strong>Data</strong><br>Hibernate, PostgreSQL, MySQL, MariaDB, Redis, Elasticsearch, DynamoDB, Cassandra</p>
 <p><strong>Cloud and delivery</strong><br>AWS, Azure, Kubernetes, Docker, Jenkins</p>
 </section>
 <section id="certifications">
 <h2>Certifications earned</h2>
-<ul class="grid"><li>AWS DevOps Engineer – Professional</li>
-<li>AWS Developer – Associate</li>
-<li>AWS Solutions Architect – Associate</li>
-<li>AWS SysOps Administrator – Associate</li>
-<li>AWS Cloud Practitioner</li>
-<li>Microsoft Azure Fundamentals</li></ul>
-</section>
-<section id="notes">
-<h2>Engineering notes</h2>
-<details><summary>How do you test a pessimistic lock?</summary><p>Hold a row lock in transaction A. Start transaction B on a separate connection and signal when it attempts the same update. Record the generated SQL, wait time and exception before releasing A. Repeat with each database and timeout setting. A single test transaction can hide contention by reusing the same connection.</p></details>
-<details><summary>What happens if a change event gets lost?</summary><p>Write the pending event in the transaction that changes the business record. After commit, wake the publisher. If the process stops before delivery, a retry worker can pick up the record. Give each event a stable ID so consumers can recognize a replay after a lost acknowledgement.</p></details>
-<details><summary>How should a REST client handle errors?</summary><p>For a failed validation, return an RFC 9457 problem with a stable type URI and a list of field errors. Let the client branch on the type and use the detail for display. Keep stack traces in server logs and supply a correlation identifier for support.</p></details>
-<details><summary>Gatling or JMH?</summary><p>Use Gatling to measure request latency under concurrent traffic. If profiling points to JSON serialization, isolate that operation in JMH with representative payloads and warmup iterations. Recheck the endpoint under the original load to see whether the optimization matters to users.</p></details>
-<details><summary>Testing tenant isolation in Hibernate</summary><p>Create the same record ID in two tenant databases with different values. Alternate requests on a reused worker thread and check the returned value each time. Repeat after an exception to catch tenant context that survives a failed request.</p></details>
-<details><summary>Distributed sign-out with Hazelcast</summary><p>Map each sign-out ticket to its session using a bounded lifetime. Send login and logout to different nodes, then repeat logout to test idempotency. Check session validity on both nodes after a restart and define how the application handles an unavailable map.</p></details>
+<p><a href="https://www.credly.com/users/cbs">View my Credly profile ↗</a></p>
+<ul class="grid"><li><a href="https://www.credly.com/badges/d316a123-b08c-435d-9547-b6eb0254dab7">AWS DevOps Engineer – Professional</a></li>
+<li><a href="https://www.credly.com/badges/3ff95794-caf1-4b12-b8c2-7326a2eaa14a">AWS Developer – Associate</a></li>
+<li><a href="https://www.credly.com/badges/e6b83bf5-9d40-470c-8c25-bc2689c4a45d">AWS Solutions Architect – Associate</a> (expired 21 Nov 2026)</li>
+<li><a href="https://www.credly.com/badges/72bd5c52-90b4-4cec-8c17-2f0ed03c1789">AWS SysOps Administrator – Associate</a></li>
+<li><a href="https://www.credly.com/badges/198e8a6c-ab77-46d5-bf18-c43c16439c0d">AWS Cloud Practitioner</a></li>
+<li><a href="https://www.credly.com/badges/1945bf4d-5dc7-472a-a4ba-7d326c69179f">Microsoft Azure Fundamentals</a></li></ul>
 </section>
 </main>
 <footer id="contact">
