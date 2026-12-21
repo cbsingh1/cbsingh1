@@ -4,29 +4,9 @@
 
 I build shared Spring Boot libraries and event-driven services. Over the past 10+ years, I’ve worked on Kafka billing pipelines, change data capture with Reactor, distributed sessions with Hazelcast and React interfaces for access control.
 
-**[Portfolio](https://cbsingh1.github.io/cbsingh1/)** · [Download résumé](https://cbsingh1.github.io/cbsingh1/assets/resume.pdf) · [LinkedIn](https://www.linkedin.com/in/cbhansingh1/)
-
-## Technical skills
-
-| Area | Tools |
-| :--- | :--- |
-| **Languages** | ![Java, Kotlin, Go, TypeScript, JavaScript](https://skillicons.dev/icons?i=java,kotlin,go,typescript,javascript&theme=dark) <br> Java, Kotlin, Go, TypeScript, JavaScript |
-| **Frameworks & runtime** | ![Spring Boot, Node.js, React, Next.js, GraphQL](https://skillicons.dev/icons?i=spring,nodejs,react,nextjs,graphql&theme=dark) <br> Spring Boot, Node.js, React, Next.js, GraphQL |
-| **Messaging & data** | ![Kafka, PostgreSQL, MySQL, Redis, Elasticsearch](https://skillicons.dev/icons?i=kafka,postgres,mysql,redis,elasticsearch&theme=dark) <br> Kafka, PostgreSQL, MySQL, Redis, Elasticsearch |
-| **Cloud & delivery** | ![AWS, Azure, Docker, Kubernetes, Jenkins](https://skillicons.dev/icons?i=aws,azure,docker,kubernetes,jenkins&theme=dark) <br> AWS, Azure, Docker, Kubernetes, Jenkins |
-
-**AI-assisted development** · I use ChatGPT and Codex for code review and refactoring. I’m exploring OpenCode and the Model Context Protocol (MCP).
-
-## Selected work
-
-| Project | Engineering focus |
-| :--- | :--- |
-| [Database concurrency](https://github.com/cbsingh1/test-locking-with-spring-jpa) | Comparing pessimistic locks, generated SQL and timeouts across PostgreSQL, MariaDB, MySQL and H2 |
-| [GraphQL with Netflix DGS](https://github.com/cbsingh1/graphql-dgs-demo) | Generating Java types from a GraphQL schema with Gradle and integrating DGS with Spring Boot |
-| [My Movie Catalog](https://github.com/cbsingh1/my-movie-catalog) | React hooks for movie search, ratings and persistent watch history |
-| [Travel Checklist](https://github.com/cbsingh1/travel-checklist-app) | Managing quantities and packing progress in React |
-
-**Spring Framework** · Documentation pull requests for [ProblemDetail.instance](https://github.com/spring-projects/spring-framework/pull/37823) and [Mono formatting](https://github.com/spring-projects/spring-framework/pull/35786).
+<p align="center">
+  <img width="520" alt="Java, Kotlin, Go, TypeScript, JavaScript, Spring Boot, Node.js, React, Next.js, GraphQL, Kafka, PostgreSQL, MySQL, Redis, Elasticsearch, AWS, Azure, Docker, Kubernetes, Jenkins" src="https://skillicons.dev/icons?i=java,kotlin,go,typescript,javascript,spring,nodejs,react,nextjs,graphql,kafka,postgres,mysql,redis,elasticsearch,aws,azure,docker,kubernetes,jenkins&amp;perline=10&amp;theme=dark">
+</p>
 
 <details>
 <summary><strong>Certifications earned · 5 AWS and 1 Microsoft Azure</strong></summary>
